@@ -40,6 +40,7 @@ async function main() {
     { name: "🔧 Integrate (自动集成)", script: "integrate.ts" },
     { name: "🛡 Verify (安全验证)", script: "verify.ts" },
     { name: "📊 Benchmark (效能基准)", script: "benchmark.ts --auto" },
+    { name: "📢 Announce (舆情+宣传)", script: "announce.ts" },
   ];
 
   const results: { name: string; ok: boolean }[] = [];

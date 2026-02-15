@@ -8,6 +8,7 @@
     "evaluate": "tsx src/evaluate.ts",
     "integrate": "tsx src/integrate.ts",
     "verify": "tsx src/verify.ts",
+    "announce": "tsx src/announce.ts",
     "pipeline": "tsx src/pipeline.ts",
     "cron": "tsx src/cron-entry.ts",
     "build": "tsc"
