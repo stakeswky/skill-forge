@@ -5,3 +5,5 @@ logs/
 installed/
 *.log
 .DS_Store
+.dora/
+article/
