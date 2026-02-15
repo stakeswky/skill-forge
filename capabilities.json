@@ -1,0 +1,145 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-02-14T08:50:00+08:00",
+  "description": "天一当前能力基线，供进化引擎评估增量价值",
+
+  "cliTools": {
+    "installed": [
+      "gh", "himalaya", "memo", "remindctl", "things", "wacli",
+      "whisper", "ffmpeg", "aria2c", "jq",
+      "yt-dlp", "pandoc", "rg", "fd", "bat"
+    ],
+    "missing": ["sag"],
+    "notes": {
+      "sag": "ElevenLabs TTS CLI，需要 API key"
+    }
+  },
+
+  "pythonLibs": {
+    "ai": ["openai", "torch", "torchvision", "sentence-transformers", "openai-whisper", "fastembed"],
+    "data": ["qdrant-client", "pydantic", "fastapi", "uvicorn", "requests"],
+    "missing": ["beautifulsoup4", "scrapy", "yara-python", "langchain"],
+    "notes": {
+      "yara-python": "YARA 扫描脚本存在但 Python 绑定未安装",
+      "beautifulsoup4": "网页解析常用，当前靠 SearXNG 代替"
+    }
+  },
+
+  "localServices": {
+    "qdrant": {
+      "status": "running",
+      "port": 6333,
+      "collections": ["epstein_files"],
+      "totalPoints": 3132071,
+      "dimensions": 384
+    },
+    "searxng": {
+      "status": "running",
+      "port": 58080,
+      "mode": "source"
+    },
+    "cliproxy": {
+      "status": "running",
+      "port": 8317,
+      "modelsOnline": 52,
+      "apiKey": "test-1"
+    }
+  },
+
+  "skills": {
+    "builtin": [
+      "apple-notes", "apple-reminders", "clawhub", "coding-agent", "eightctl",
+      "gemini", "github", "healthcheck", "himalaya", "imsg", "mcporter",
+      "nano-pdf", "openai-whisper", "skill-creator", "summarize", "things-mac",
+      "video-frames", "wacli", "weather"
+    ],
+    "custom": [
+      "searxng", "open-interpreter", "browser-use", "cognee", "epstein-rag", "mem0"
+    ],
+    "global": [
+      "design-md", "find-skills", "reactcomponents", "stitch-loop"
+    ]
+  },
+
+  "customTools": {
+    "intelligence": [
+      "moltbook_radar.py", "moltbook_dm_triage.py", "moltbook_security_watch.py",
+      "fetch_moltbook_posts.py"
+    ],
+    "security": [
+      "skill_yara_scan.py", "oneguard_daemon.py", "oneguard.sh"
+    ],
+    "data": [
+      "video_rag_pipeline.py", "r2_backup.py", "claw_miner.py"
+    ],
+    "memory": [
+      "hybrid_memory.py", "hybrid_memory.ts", "mem0_cli.py"
+    ],
+    "infra": [
+      "send_heartbeat_to_relay.sh", "cliproxy_model_check.sh"
+    ]
+  },
+
+  "extensions": [
+    "epstein_rag_mcp",
+    "epstein-files-browser",
+    "kiro-provider"
+  ],
+
+  "mesh": {
+    "nodes": 3,
+    "leader": "天一 (100.89.147.22)",
+    "workers": ["霜 (100.93.72.102)", "监察 (100.118.113.6)"],
+    "port": 18200
+  },
+
+  "cronJobs": {
+    "count": 10,
+    "categories": {
+      "heartbeat": ["host_heartbeat_relay (5min)"],
+      "monitoring": ["cliproxy-model-health-check (09:00)", "healthcheck:security-audit (09:30)", "healthcheck:update-status (09:35)"],
+      "intelligence": ["moltbook:radar-daily (10:00)", "moltbook:dm-triage (2h)"],
+      "backup": ["auto_backup_morning (06:00)", "auto_backup_evening (18:00)"],
+      "briefing": ["Morning Briefing (08:00)"],
+      "evolution": ["evolution-engine-nightly (23:00)"]
+    }
+  },
+
+  "capabilities": {
+    "search": ["searxng", "brave-api", "github-api", "huggingface-api"],
+    "messaging": ["telegram", "whatsapp", "imessage", "email"],
+    "coding": ["typescript", "python", "shell", "coding-agent"],
+    "media": ["whisper-stt", "ffmpeg", "yt-dlp", "video-rag"],
+    "storage": ["qdrant-vector", "r2-backup", "local-fs"],
+    "security": ["yara-scan", "oneguard", "healthcheck"],
+    "automation": ["cron", "heartbeat", "mesh-dispatch"]
+  },
+
+  "gaps": [
+    {
+      "area": "tts",
+      "description": "无本地 TTS (sag 未安装)，语音输出能力缺失",
+      "priority": "low"
+    },
+    {
+      "area": "web-scraping",
+      "description": "缺 beautifulsoup4，深度网页解析受限",
+      "priority": "medium"
+    },
+    {
+      "area": "yara-python",
+      "description": "YARA Python 绑定未安装，skill_yara_scan.py 可能降级",
+      "priority": "medium"
+    },
+    {
+      "area": "calendar",
+      "description": "无日历集成 (Apple Calendar CLI 缺失)",
+      "priority": "medium"
+    },
+    {
+      "area": "image-gen",
+      "description": "无本地图像生成能力",
+      "priority": "low"
+    }
+  ]
+}

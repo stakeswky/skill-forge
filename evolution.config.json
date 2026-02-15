@@ -1,0 +1,64 @@
+{
+  "scout": {
+    "searxngUrl": "http://127.0.0.1:58080",
+    "githubKeywords": [
+      "AI agent tool",
+      "MCP server",
+      "CLI automation",
+      "self-hosted AI",
+      "RAG pipeline",
+      "local LLM tool",
+      "agentic framework",
+      "terminal AI assistant"
+    ],
+    "hfKeywords": [
+      "agent tool",
+      "embedding model small",
+      "whisper alternative",
+      "local inference",
+      "code generation"
+    ],
+    "redditSubs": [
+      "r/LocalLLaMA",
+      "r/selfhosted",
+      "r/MachineLearning",
+      "r/opensource",
+      "r/commandline"
+    ],
+    "maxPerSource": 10,
+    "dedup": true,
+    "historyMax": 500
+  },
+  "weights": {
+    "relevance": 0.30,
+    "deployEase": 0.20,
+    "resourceEff": 0.10,
+    "security": 0.15,
+    "compatibility": 0.25
+  },
+  "tiers": {
+    "autoMinScore": 6,
+    "manualSecurityThreshold": 7,
+    "autoMaxDifficulty": 4,
+    "autoMaxSecurity": 3,
+    "autoMinRelevance": 6
+  },
+  "integrate": {
+    "maxAutoPerRun": 3,
+    "yaraScan": true,
+    "cloneTimeout": 120000,
+    "generateSkillDraft": true
+  },
+  "schedule": {
+    "cronExpr": "0 23 * * *",
+    "timezone": "Asia/Shanghai",
+    "nightlyOnly": true,
+    "nightlyStart": 23,
+    "nightlyEnd": 7
+  },
+  "notify": {
+    "onComplete": true,
+    "onlyIfActionable": false,
+    "channel": "telegram"
+  }
+}

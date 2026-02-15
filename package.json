@@ -1,0 +1,25 @@
+{
+  "name": "skill-forge",
+  "version": "0.2.0",
+  "description": "SkillForge — AI skill auto-discovery, evaluation, and integration engine. Cross-ecosystem skill marketplace for OpenClaw agents.",
+  "type": "module",
+  "scripts": {
+    "scout": "tsx src/scout.ts",
+    "evaluate": "tsx src/evaluate.ts",
+    "integrate": "tsx src/integrate.ts",
+    "verify": "tsx src/verify.ts",
+    "pipeline": "tsx src/pipeline.ts",
+    "cron": "tsx src/cron-entry.ts",
+    "build": "tsc"
+  },
+  "keywords": ["ai", "agent", "skills", "automation", "openclaw", "mcp", "clawhub", "evolution"],
+  "author": "TianYi (天一)",
+  "license": "MIT",
+  "dependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2"
+  }
+}
